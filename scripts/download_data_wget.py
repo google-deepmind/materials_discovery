@@ -50,16 +50,18 @@ def main(argv: Sequence[str]) -> None:
   output_folder = os.path.join(_DATA_DIR.value, FOLDER_NAME)
   os.makedirs(output_folder, exist_ok=True)
 
-  parent_directory = os.path.join(PUBLIC_LINK, BUCKET_NAME, FOLDER_NAME)
+  # Public links are URLs and always use forward slashes, so don't build them
+  # with os.path.join (that inserts backslashes on Windows).
+  parent_directory = f"{PUBLIC_LINK}{BUCKET_NAME}/{FOLDER_NAME}"
 
   # Download LICENSE file
   download_from_link(
-      os.path.join(PUBLIC_LINK, BUCKET_NAME, "LICENSE"), _DATA_DIR.value
+      f"{PUBLIC_LINK}{BUCKET_NAME}/LICENSE", _DATA_DIR.value
   )
 
   # Download data files.
   for filename in FILES:
-    public_link = os.path.join(parent_directory, filename)
+    public_link = f"{parent_directory}/{filename}"
     download_from_link(public_link, os.path.join(_DATA_DIR.value, FOLDER_NAME))
 
   print(f"Done downloading data to directory: {_DATA_DIR.value}")

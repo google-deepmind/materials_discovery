@@ -62,7 +62,9 @@ def main(argv: Sequence[str]) -> None:
 
   # Download data files.
   for filename in FILES:
-    blob_name = os.path.join(FOLDER_NAME, filename)
+    # Blob names in GCS always use forward slashes, so don't build them with
+    # os.path.join (that inserts backslashes on Windows).
+    blob_name = f"{FOLDER_NAME}/{filename}"
     copy_blob(bucket, blob_name, _DATA_DIR.value)
 
   print(f"Done downloading data to directory: {_DATA_DIR.value}")
